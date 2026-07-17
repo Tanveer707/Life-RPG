@@ -105,7 +105,7 @@
     /* Universal Burst Animation */
     .rpg-burst {
       position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
-      z-index: 100; pointer-events: none; text-align: center;
+      z-index: 100; pointer-events: none; text-align: center; width: 100%; padding: 0 1rem;
       animation: burst 2s ease-out forwards;
     }
     @keyframes burst {
@@ -404,7 +404,7 @@
     // GAME STATE HOOK
     // ==========================================
     const useGameState = () => {
-      const STORAGE_KEY = 'life_rpg_data_v21'; 
+      const STORAGE_KEY = 'life_rpg_data_v22'; 
       const defaultState = {
         player: { name: 'Adventurer', class: 'Knight', title: 'The Unknown', customAvatar: null },
         skills: [], treasures: [], quests: [], achievements: [],
@@ -492,7 +492,7 @@
       if (!isOpen) return null;
       return (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/90 backdrop-blur-md animate-fadeIn" onClick={onClose}>
-          <div className="rpg-panel w-full max-w-md p-6 animate-pop relative" onClick={e => e.stopPropagation()}>
+          <div className="rpg-panel w-full max-w-md p-6 animate-pop relative max-h-[90vh] overflow-y-auto" onClick={e => e.stopPropagation()}>
             <h2 className="text-2xl font-cinzel font-bold mb-4 border-b pb-2" style={{ color: 'var(--rpg-color)', borderColor: 'rgba(var(--rpg-color-rgb), 0.3)' }}>{title}</h2>
             {children}
           </div>
@@ -518,31 +518,28 @@
         { id: 'settings', label: 'Settings', icon: 'fa-gear' },
       ];
       return (
-        <div className="w-20 md:w-64 h-screen bg-fantasy-panel/80 border-r-2 flex flex-col py-6 transition-all duration-300 relative z-20" style={{ borderColor: 'rgba(var(--rpg-color-rgb), 0.3)' }}>
+        <div className="fixed bottom-0 left-0 right-0 h-16 flex flex-row md:flex-col md:h-screen md:w-64 md:static md:py-6 z-50 bg-fantasy-panel/95 md:bg-fantasy-panel/80 backdrop-blur-md border-t-2 md:border-t-0 md:border-r-2" style={{ borderColor: 'rgba(var(--rpg-color-rgb), 0.3)' }}>
           <div className="hidden md:flex justify-center items-center mb-10">
             <h1 className="text-2xl font-cinzel font-black tracking-widest animate-textGlow" style={{ color: 'var(--rpg-color)' }}>LIFE RPG</h1>
           </div>
-          <div className="flex md:hidden justify-center mb-10">
-            <Icon name="fa-gem" className="text-3xl animate-float" style={{ color: 'var(--rpg-color)' }} />
-          </div>
-          <nav className="flex flex-col gap-2 px-2 md:px-4 flex-1 overflow-y-auto">
+          <nav className="flex flex-row md:flex-col gap-1 md:gap-2 px-2 md:px-4 flex-1 overflow-x-auto md:overflow-y-auto justify-around md:justify-start w-full items-center md:items-stretch">
             {navItems.map(item => {
               const isActive = currentPage === item.id;
               return (
                 <button key={item.id} onClick={() => setCurrentPage(item.id)}
-                  className={`flex items-center justify-center md:justify-start gap-4 px-4 py-3 font-cinzel transition-all duration-300 group relative border-l-2 ${isActive ? 'bg-fantasy-gold/10' : 'border-transparent text-slate-500 hover:text-slate-200'}`}
+                  className={`flex flex-col md:flex-row items-center justify-center md:justify-start gap-1 md:gap-4 px-2 md:px-4 py-2 md:py-3 font-cinzel transition-all duration-300 group relative border-l-2 rounded-lg md:rounded-none ${isActive ? 'bg-fantasy-gold/10' : 'border-transparent text-slate-500 hover:text-slate-200'}`}
                   style={isActive ? { borderColor: 'var(--rpg-color)', color: 'var(--rpg-color)', backgroundColor: 'rgba(var(--rpg-color-rgb), 0.1)' } : {}}
                 >
-                  <Icon name={item.icon} className={`text-xl flex-shrink-0 transition-transform group-hover:scale-110 ${isActive ? 'animate-pop' : ''}`} />
-                  <span className="hidden md:block font-bold tracking-wider text-sm">{item.label}</span>
+                  <Icon name={item.icon} className={`text-lg md:text-xl flex-shrink-0 transition-transform group-hover:scale-110 ${isActive ? 'animate-pop' : ''}`} />
+                  <span className="text-[10px] md:text-sm font-bold tracking-wider hidden md:block">{item.label}</span>
                 </button>
               );
             })}
           </nav>
-          <div className="px-2 md:px-4 mt-auto">
-            <button onClick={toggleMusic} className="w-full flex items-center justify-center md:justify-start gap-4 px-4 py-3 font-cinzel text-slate-500 hover:text-slate-200 transition-colors">
-              <Icon name={musicEnabled ? 'fa-volume-high' : 'fa-volume-xmark'} className="text-xl" />
-              <span className="hidden md:block text-sm">{musicEnabled ? 'Music On' : 'Music Off'}</span>
+          <div className="flex items-center justify-center px-2 md:px-4 md:mt-auto">
+            <button onClick={toggleMusic} className="flex flex-col md:flex-row items-center justify-center md:justify-start gap-1 md:gap-4 px-2 md:px-4 py-2 md:py-3 font-cinzel text-slate-500 hover:text-slate-200 transition-colors">
+              <Icon name={musicEnabled ? 'fa-volume-high' : 'fa-volume-xmark'} className="text-lg md:text-xl" />
+              <span className="text-[10px] md:text-sm font-bold tracking-wider hidden md:block">Music</span>
             </button>
           </div>
         </div>
@@ -558,19 +555,19 @@
       return (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 animate-fadeIn">
           <div className="lg:col-span-5 space-y-4">
-            <div className="rpg-panel p-4 relative overflow-hidden h-[500px] flex flex-col justify-end">
+            <div className="rpg-panel p-4 relative overflow-hidden h-[400px] md:h-[500px] flex flex-col justify-end">
               {player.customAvatar ? (
                 <img src={player.customAvatar} alt="Character" className="absolute inset-0 w-full h-full object-cover object-center opacity-80" />
               ) : (
                 <div className="absolute inset-0 flex items-center justify-center bg-black/50">
-                  <Icon name="fa-user-shield" className="text-9xl" style={{ color: 'rgba(var(--rpg-color-rgb), 0.3)' }} />
+                  <Icon name="fa-user-shield" className="text-8xl md:text-9xl" style={{ color: 'rgba(var(--rpg-color-rgb), 0.3)' }} />
                 </div>
               )}
               <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent"></div>
               <div className="relative z-10 p-4 border-l-4 bg-black/60 backdrop-blur-sm" style={{ borderColor: 'var(--rpg-color)' }}>
-                <p className="font-cinzel text-lg tracking-widest uppercase" style={{ color: 'var(--rpg-color)' }}>{player.title}</p>
-                <h1 className="text-5xl font-cinzel font-black text-white tracking-wide mb-2">{player.name}</h1>
-                <div className="flex items-center gap-6 font-cinzel text-2xl text-slate-100">
+                <p className="font-cinzel text-sm md:text-lg tracking-widest uppercase" style={{ color: 'var(--rpg-color)' }}>{player.title}</p>
+                <h1 className="text-3xl md:text-5xl font-cinzel font-black text-white tracking-wide mb-2">{player.name}</h1>
+                <div className="flex items-center gap-4 md:gap-6 font-cinzel text-lg md:text-2xl text-slate-100">
                   <span className="flex items-center gap-2"><i className="fa-solid fa-shield-halved" style={{ color: 'var(--rpg-color)' }}></i>{player.class}</span>
                   <span className="flex items-center gap-2"><i className="fa-solid fa-database" style={{ color: 'var(--rpg-color)' }}></i>LV {stats.Level}</span>
                 </div>
@@ -585,12 +582,12 @@
             </div>
           </div>
 
-          <div className="lg:col-span-7 rpg-panel p-4 flex flex-col h-[calc(100vh-100px)] lg:h-auto">
+          <div className="lg:col-span-7 rpg-panel p-4 flex flex-col min-h-[400px] lg:h-auto">
             <div className="flex border-b mb-4" style={{ borderColor: 'rgba(var(--rpg-color-rgb), 0.3)' }}>
-              <button onClick={() => setActiveTab('skills')} className={`px-6 py-2 font-cinzel text-sm tracking-widest transition-all ${activeTab === 'skills' ? 'border-b-2' : 'text-slate-500 hover:text-slate-300'}`} style={activeTab === 'skills' ? { color: 'var(--rpg-color)', borderColor: 'var(--rpg-color)' } : {}}>
+              <button onClick={() => setActiveTab('skills')} className={`px-4 md:px-6 py-2 font-cinzel text-sm tracking-widest transition-all ${activeTab === 'skills' ? 'border-b-2' : 'text-slate-500 hover:text-slate-300'}`} style={activeTab === 'skills' ? { color: 'var(--rpg-color)', borderColor: 'var(--rpg-color)' } : {}}>
                 <i className="fa-solid fa-scroll mr-2"></i>SKILLS
               </button>
-              <button onClick={() => setActiveTab('treasure')} className={`px-6 py-2 font-cinzel text-sm tracking-widest transition-all ${activeTab === 'treasure' ? 'border-b-2' : 'text-slate-500 hover:text-slate-300'}`} style={activeTab === 'treasure' ? { color: 'var(--rpg-color)', borderColor: 'var(--rpg-color)' } : {}}>
+              <button onClick={() => setActiveTab('treasure')} className={`px-4 md:px-6 py-2 font-cinzel text-sm tracking-widest transition-all ${activeTab === 'treasure' ? 'border-b-2' : 'text-slate-500 hover:text-slate-300'}`} style={activeTab === 'treasure' ? { color: 'var(--rpg-color)', borderColor: 'var(--rpg-color)' } : {}}>
                 <i className="fa-solid fa-gem mr-2"></i>TREASURES
               </button>
             </div>
@@ -673,8 +670,8 @@
           </InfoBanner>
 
           <div className="flex justify-between items-center mb-6">
-            <h2 className="text-3xl font-cinzel font-bold" style={{ color: 'var(--rpg-color)' }}>SKILL TREE</h2>
-            <button className="rpg-btn rpg-btn-primary" onClick={() => { sfx.click(); setIsModalOpen(true); }}><Icon name="fa-plus" className="mr-2" /> New Skill</button>
+            <h2 className="text-2xl md:text-3xl font-cinzel font-bold" style={{ color: 'var(--rpg-color)' }}>SKILL TREE</h2>
+            <button className="rpg-btn rpg-btn-primary text-sm md:text-base" onClick={() => { sfx.click(); setIsModalOpen(true); }}><Icon name="fa-plus" className="mr-2" /> New Skill</button>
           </div>
           <div className="space-y-4">
             {skills.length === 0 && <div className="rpg-panel p-10 text-center text-slate-500 font-cinzel">NO SKILLS LEARNED. BEGIN YOUR JOURNEY.</div>}
@@ -687,7 +684,7 @@
                     <div className="flex items-center gap-4">
                       <div className={`p-3 border ${attr.textColor} border-current rounded`}><Icon name={attr.icon} className="text-xl" /></div>
                       <div>
-                        <h3 className="text-xl font-cinzel font-bold text-white tracking-wide">{skill.name}</h3>
+                        <h3 className="text-lg md:text-xl font-cinzel font-bold text-white tracking-wide">{skill.name}</h3>
                         <p className="text-xs text-slate-400 font-cinzel uppercase">LV {skill.nodes.length} • {attr.label}</p>
                       </div>
                     </div>
@@ -700,19 +697,19 @@
                     <div className="p-4 bg-black/50 border-t animate-slideIn" style={{ borderColor: 'rgba(var(--rpg-color-rgb), 0.2)' }}>
                       <div className="space-y-2 mb-4">
                         {skill.nodes.map(node => (
-                          <div key={node.id} className="flex items-start justify-between bg-black/70 p-3 border border-white/5 group hover:border-fantasy-gold/20 transition-colors rounded">
+                          <div key={node.id} className="flex flex-col md:flex-row md:items-start md:justify-between bg-black/70 p-3 border border-white/5 group hover:border-fantasy-gold/20 transition-colors rounded gap-2">
                             {editingNode === node.id ? (
                               <div className="flex flex-col gap-2 w-full mr-4">
                                 <input type="text" value={editNodeData.name} onChange={(e) => setEditNodeData({...editNodeData, name: e.target.value})} className="rpg-input py-1" autoFocus />
                                 <input type="text" value={editNodeData.desc} onChange={(e) => setEditNodeData({...editNodeData, desc: e.target.value})} className="rpg-input py-1 text-sm" placeholder="Description..." />
                               </div>
                             ) : (
-                              <div className="flex flex-col">
+                              <div className="flex flex-col w-full md:w-auto">
                                 <span className="text-slate-200 font-cinzel">{node.name}</span>
                                 {node.desc && <span className="text-xs text-slate-400 italic mt-1">{node.desc}</span>}
                               </div>
                             )}
-                            <div className="flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                            <div className="flex gap-2 self-end md:self-auto md:opacity-0 md:group-hover:opacity-100 transition-opacity">
                               {editingNode === node.id ? (
                                 <>
                                   <button onClick={() => { updateNode(skill.id, node.id, editNodeData.name, editNodeData.desc); sfx.success(); setEditingNode(null); }} className="text-green-400 hover:text-green-300"><Icon name="fa-check" /></button>
@@ -783,8 +780,8 @@
           </InfoBanner>
 
           <div className="flex justify-between items-center mb-6">
-            <h2 className="text-3xl font-cinzel font-bold" style={{ color: 'var(--rpg-color)' }}>EQUIPMENT VAULT</h2>
-            <button className="rpg-btn rpg-btn-primary" onClick={() => { sfx.click(); setIsModalOpen(true); }}><Icon name="fa-plus" className="mr-2" /> Acquire</button>
+            <h2 className="text-2xl md:text-3xl font-cinzel font-bold" style={{ color: 'var(--rpg-color)' }}>EQUIPMENT VAULT</h2>
+            <button className="rpg-btn rpg-btn-primary text-sm md:text-base" onClick={() => { sfx.click(); setIsModalOpen(true); }}><Icon name="fa-plus" className="mr-2" /> Acquire</button>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
             {treasures.map(item => (
@@ -833,7 +830,7 @@
       return (
         <div className="max-w-3xl mx-auto">
           <div className="flex flex-col md:flex-row justify-between items-center mb-6 gap-4">
-            <h2 className="text-3xl font-cinzel font-bold" style={{ color: 'var(--rpg-color)' }}>DAILY QUESTS</h2>
+            <h2 className="text-2xl md:text-3xl font-cinzel font-bold" style={{ color: 'var(--rpg-color)' }}>DAILY QUESTS</h2>
             <button onClick={() => { sfx.click(); resetQuests(); }} className="rpg-btn rpg-btn-primary text-sm py-1"><Icon name="fa-rotate-left" className="mr-2" /> Reset</button>
           </div>
           <div className="rpg-panel p-4 mb-6">
@@ -849,7 +846,7 @@
                   <button onClick={() => handleComplete(quest.id)} className="transition-transform hover:scale-110">
                     <Icon name="fa-circle" className="text-2xl text-slate-500" />
                   </button>
-                  <span className="font-cinzel text-lg text-slate-100">{quest.text}</span>
+                  <span className="font-cinzel text-base md:text-lg text-slate-100">{quest.text}</span>
                 </div>
                 <button onClick={() => { sfx.error(); deleteQuest(quest.id); }} className="text-red-400 hover:text-red-300 p-2"><Icon name="fa-trash" className="text-lg" /></button>
               </div>
@@ -863,7 +860,7 @@
     const AchievementsPage = ({ unlocked }) => {
       return (
         <div>
-          <h2 className="text-3xl font-cinzel font-bold mb-6" style={{ color: 'var(--rpg-color)' }}>HALL OF FAME</h2>
+          <h2 className="text-2xl md:text-3xl font-cinzel font-bold mb-6" style={{ color: 'var(--rpg-color)' }}>HALL OF FAME</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {ACHIEVEMENTS_LIST.map(ach => {
               const isUnlocked = unlocked.includes(ach.id);
@@ -886,59 +883,59 @@
     const GuidePage = () => {
       return (
         <div className="max-w-4xl mx-auto space-y-6 animate-fadeIn">
-          <h2 className="text-3xl font-cinzel font-bold" style={{ color: 'var(--rpg-color)' }}>ADVENTURER'S GUIDE</h2>
+          <h2 className="text-2xl md:text-3xl font-cinzel font-bold" style={{ color: 'var(--rpg-color)' }}>ADVENTURER'S GUIDE</h2>
           
           <div className="rpg-panel p-6 space-y-4">
             <h3 className="text-xl font-cinzel font-bold" style={{ color: 'var(--rpg-color)' }}>Welcome to Life RPG</h3>
-            <p className="text-slate-300 leading-relaxed">
+            <p className="text-slate-300 leading-relaxed text-sm md:text-base">
               Life RPG turns your real-life learning and achievements into an RPG character sheet. The more you learn, the stronger your character becomes. This is NOT a habit tracker. You only become stronger when you genuinely learn something new.
             </p>
           </div>
 
           <div className="rpg-panel p-6 space-y-4">
             <h3 className="text-xl font-cinzel font-bold flex items-center gap-2" style={{ color: 'var(--rpg-color)' }}><Icon name="fa-scroll" /> Skills & Nodes</h3>
-            <p className="text-slate-300 leading-relaxed">
+            <p className="text-slate-300 leading-relaxed text-sm md:text-base">
               Skills represent categories of things you are learning (e.g., Blender, Python, Cooking). Inside each skill, you add <strong className="text-fantasy-goldlight">Nodes</strong>. A Node is ONE specific thing you genuinely learned (e.g., "UV Mapping", "For Loops").
             </p>
-            <p className="text-slate-300 leading-relaxed">
+            <p className="text-slate-300 leading-relaxed text-sm md:text-base">
               Every Node you add gives <strong className="text-fantasy-goldlight">+1</strong> to the skill's attribute (like Intelligence or Mana). Your Character Level is calculated ONLY from the total number of Skill Nodes you have.
             </p>
           </div>
 
           <div className="rpg-panel p-6 space-y-4">
             <h3 className="text-xl font-cinzel font-bold flex items-center gap-2" style={{ color: 'var(--rpg-color)' }}><Icon name="fa-gem" /> Treasure</h3>
-            <p className="text-slate-300 leading-relaxed">
+            <p className="text-slate-300 leading-relaxed text-sm md:text-base">
               Treasure represents real-life assets and investments. Add things you bought for your work or passion here. It could be a laptop, a camera, a mechanical keyboard, a car, or a house.
             </p>
-            <p className="text-slate-300 leading-relaxed">
+            <p className="text-slate-300 leading-relaxed text-sm md:text-base">
               Every item adds <strong className="text-fantasy-goldlight">+10 Treasure</strong>. Treasure exists only to showcase your investments. It does NOT increase your Level, HP, or Attributes.
             </p>
           </div>
 
           <div className="rpg-panel p-6 space-y-4">
             <h3 className="text-xl font-cinzel font-bold flex items-center gap-2" style={{ color: 'var(--rpg-color)' }}><Icon name="fa-heart-pulse" /> HP & Stats</h3>
-            <p className="text-slate-300 leading-relaxed">
+            <p className="text-slate-300 leading-relaxed text-sm md:text-base">
               Your HP (Health) is automatically calculated using the formula: <br/>
               <code className="bg-black/50 px-2 py-1 rounded mt-2 inline-block">HP = 100 + Mana + Stamina + Creativity + Charisma + Intelligence</code>
             </p>
-            <p className="text-slate-300 leading-relaxed">
+            <p className="text-slate-300 leading-relaxed text-sm md:text-base">
               You cannot manually edit your HP or Level. They are a direct reflection of your accumulated knowledge (Nodes).
             </p>
           </div>
 
           <div className="rpg-panel p-6 space-y-4">
             <h3 className="text-xl font-cinzel font-bold flex items-center gap-2" style={{ color: 'var(--rpg-color)' }}><Icon name="fa-list-check" /> Daily Quests</h3>
-            <p className="text-slate-300 leading-relaxed">
+            <p className="text-slate-300 leading-relaxed text-sm md:text-base">
               A simple, beautiful to-do list for your day. Completing tasks gives NO XP, NO Level, and NO Stats. It is purely for your own satisfaction and organization.
             </p>
           </div>
 
           <div className="rpg-panel p-6 space-y-4">
             <h3 className="text-xl font-cinzel font-bold flex items-center gap-2" style={{ color: 'var(--rpg-color)' }}><Icon name="fa-floppy-disk" /> Backing Up Your Progress</h3>
-            <p className="text-slate-300 leading-relaxed">
+            <p className="text-slate-300 leading-relaxed text-sm md:text-base">
               Your data is automatically saved in your browser's local storage. However, if you clear your browser data or want to move to a new computer, you will lose your character. To prevent this, you can manually back up your save file:
             </p>
-            <ol className="list-decimal list-inside text-slate-300 space-y-2 ml-2">
+            <ol className="list-decimal list-inside text-slate-300 space-y-2 ml-2 text-sm md:text-base">
               <li>Go to the <strong className="text-fantasy-goldlight">Settings</strong> tab.</li>
               <li>Scroll down to the <strong className="text-fantasy-goldlight">Data Management</strong> section.</li>
               <li>Click the <strong className="text-fantasy-goldlight">Export Save</strong> button. This will download a file named <code className="bg-black/50 px-1 rounded">life_rpg_save.json</code>.</li>
@@ -988,13 +985,13 @@
 
       return (
         <div className="max-w-2xl mx-auto">
-          <h2 className="text-3xl font-cinzel font-bold mb-6" style={{ color: 'var(--rpg-color)' }}>CUSTOMIZATION</h2>
+          <h2 className="text-2xl md:text-3xl font-cinzel font-bold mb-6" style={{ color: 'var(--rpg-color)' }}>CUSTOMIZATION</h2>
           
-          <div className="rpg-panel p-8 mb-6 space-y-6">
+          <div className="rpg-panel p-6 md:p-8 mb-6 space-y-6">
             <h3 className="text-xl font-cinzel text-slate-300 border-b border-slate-700 pb-2">IDENTITY</h3>
             <div>
               <label className="block text-slate-400 mb-2 font-cinzel text-sm uppercase">Character Portrait</label>
-              <div className="flex items-center gap-4">
+              <div className="flex flex-wrap items-center gap-4">
                 <label className="rpg-btn rpg-btn-primary cursor-pointer">
                   <Icon name="fa-upload" className="mr-2" /> Upload Picture (Max 200KB)
                   <input type="file" accept="image/*" onChange={handleAvatarUpload} className="hidden" />
@@ -1043,7 +1040,7 @@
             </div>
           </div>
 
-          <div className="rpg-panel p-8 mb-6 space-y-6">
+          <div className="rpg-panel p-6 md:p-8 mb-6 space-y-6">
             <h3 className="text-xl font-cinzel text-slate-300 border-b border-slate-700 pb-2">APPEARANCE</h3>
             
             <div>
@@ -1092,7 +1089,7 @@
             </div>
           </div>
 
-          <div className="rpg-panel p-8 mb-6 space-y-6">
+          <div className="rpg-panel p-6 md:p-8 mb-6 space-y-6">
             <h3 className="text-xl font-cinzel text-slate-300 border-b border-slate-700 pb-2">AUDIO</h3>
             
             <div className="flex flex-wrap gap-4">
@@ -1117,7 +1114,7 @@
             </div>
           </div>
 
-          <div className="rpg-panel p-8 mb-6 space-y-6">
+          <div className="rpg-panel p-6 md:p-8 mb-6 space-y-6">
             <h3 className="text-xl font-cinzel text-slate-300 border-b border-slate-700 pb-2">DATA MANAGEMENT</h3>
             <p className="text-slate-400 text-sm">Backup and restore your progress. If you clear your browser data, you will lose your character unless you export a save file first!</p>
             <div className="flex flex-wrap gap-4">
@@ -1236,7 +1233,7 @@
         <div className="flex h-screen overflow-hidden" style={rootStyle}>
           {burstQueue.length > 0 && (
             <div className="rpg-burst" key={burstQueue[0].id}>
-              <h1 className="text-4xl md:text-5xl font-cinzel font-black text-fantasy-goldlight" style={{ textShadow: '0 0 20px rgba(212, 175, 55, 0.8)' }}>{burstQueue[0].message}</h1>
+              <h1 className="text-3xl md:text-5xl font-cinzel font-black text-fantasy-goldlight" style={{ textShadow: '0 0 20px rgba(212, 175, 55, 0.8)' }}>{burstQueue[0].message}</h1>
             </div>
           )}
           {/* Hidden standard HTML5 Audio Element */}
@@ -1244,7 +1241,7 @@
           
           <AnimatedBackground type={customization.background} colorRgb={customization.uiColorRgb} />
           <Sidebar currentPage={currentPage} setCurrentPage={setCurrentPage} toggleMusic={toggleMusic} musicEnabled={customization.music} />
-          <main className="flex-1 overflow-y-auto p-4 md:p-8 transition-all duration-500 relative z-10">
+          <main className="flex-1 overflow-y-auto p-4 md:p-8 pb-24 md:pb-8 transition-all duration-500 relative z-10">
             <div key={currentPage} className="animate-slideIn">
               {renderPage()}
             </div>
